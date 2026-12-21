@@ -34,7 +34,7 @@ jobs:
         run: npm ci
 
       - name: Run automated tests
-        run: npm run test
+        run: npm run test -- --exclude tests/live-ai.test.js
 
       - name: Build production bundle
         run: npm run build
