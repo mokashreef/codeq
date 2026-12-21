@@ -55,9 +55,9 @@ describe('AI Provider Management & Ecosystem Audit', () => {
     expect(DEVELOPER_PROFILE.githubUrl).toBe('https://github.com/mokashreef');
 
     expect(ECOSYSTEM_CENTRAL_URL).toBe('https://code-elta6ur.net/ecosystem');
-    expect(ECOSYSTEM_GROUPS.map(g => g.items.length)).toEqual([3, 8, 10]);
+    expect(ECOSYSTEM_GROUPS.map(g => g.items.length)).toEqual([3, 8, 9]);
     const allItems = ECOSYSTEM_GROUPS.flatMap(g => g.items);
-    expect(allItems).toHaveLength(21);
+    expect(allItems).toHaveLength(20);
 
     const mainEcosystem = allItems.find(p => p.url === 'https://code-elta6ur.com');
     expect(mainEcosystem).toBeDefined();
