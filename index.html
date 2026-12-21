@@ -174,23 +174,20 @@
 
   <!-- نافذة منظومة كود التطور والمطور -->
   <div class="dialog-overlay" id="ecosystemModal">
-    <div class="dialog-panel" style="max-width: 780px;">
+    <div class="dialog-panel" style="max-width: 960px;">
       <div class="dialog-header">
-        <h3 class="dialog-title">منظومة كود التطور والمشاريع الرسمية</h3>
-        <button type="button" class="btn-icon-square modal-close">
+        <h3 class="dialog-title">منظومة كود التطور — أسسها محمد ابو خشريف</h3>
+        <button type="button" class="btn-icon-square modal-close" aria-label="إغلاق">
           <i class="fas fa-times"></i>
         </button>
       </div>
       <div class="dialog-body">
-        <!-- تعريف المهندس محمد أبو خشريف -->
-        <div class="dev-profile-box" id="devProfileContainer">
-          <!-- برمجياً من src/data/ecosystem.js -->
-        </div>
-
-        <h4 style="font-size: 0.95rem; color: var(--text-primary); margin-top: 0.5rem;">مشاريع المنظومة المعتمدة:</h4>
-        <div class="ecosystem-grid" id="ecosystemGridContainer">
-          <!-- كروت المشاريع تظهر هنا -->
-        </div>
+        <div class="dev-profile-box" id="devProfileContainer"><!-- برمجياً من src/data/ecosystem.js --></div>
+        <a class="cq-eco-central" href="https://code-elta6ur.net/ecosystem" target="_blank" rel="noopener noreferrer">
+          <span><i class="fas fa-globe"></i> الصفحة المركزية للمنظومة</span>
+          <span class="cq-eco-host" dir="ltr">code-elta6ur.net/ecosystem</span>
+        </a>
+        <div id="ecosystemGroupsContainer"><!-- المجموعات تُرسم من src/main.js --></div>
       </div>
       <div class="dialog-footer">
         <button type="button" class="btn-primary-action modal-close">إغلاق</button>

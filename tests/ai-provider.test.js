@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach } from 'vitest';
 import { AIProviderManager } from '../src/ai/provider-manager.js';
 import { PROVIDER_TYPES, WEBGPU_MODELS, CLOUD_MODELS } from '../src/ai/types.js';
 import { detectWebGPU } from '../src/ai/webgpu-detect.js';
-import { ECOSYSTEM_PROJECTS, DEVELOPER_PROFILE } from '../src/data/ecosystem.js';
+import { ECOSYSTEM_GROUPS, ECOSYSTEM_CENTRAL_URL, DEVELOPER_PROFILE } from '../src/data/ecosystem.js';
 
 describe('AI Provider Management & Ecosystem Audit', () => {
   let manager;
@@ -54,14 +54,19 @@ describe('AI Provider Management & Ecosystem Audit', () => {
     expect(DEVELOPER_PROFILE.portfolioUrl).toBe('https://mohammad.code-elta6ur.com/');
     expect(DEVELOPER_PROFILE.githubUrl).toBe('https://github.com/mokashreef');
 
-    expect(ECOSYSTEM_PROJECTS.length).toBeGreaterThanOrEqual(8);
-    const mainEcosystem = ECOSYSTEM_PROJECTS.find(p => p.id === 'code-elta6ur');
-    expect(mainEcosystem.url).toBe('https://code-elta6ur.com/');
+    expect(ECOSYSTEM_CENTRAL_URL).toBe('https://code-elta6ur.net/ecosystem');
+    expect(ECOSYSTEM_GROUPS.map(g => g.items.length)).toEqual([3, 8, 10]);
+    const allItems = ECOSYSTEM_GROUPS.flatMap(g => g.items);
+    expect(allItems).toHaveLength(21);
 
-    const softwareCo = ECOSYSTEM_PROJECTS.find(p => p.id === 'code-elta6ur-software');
-    expect(softwareCo.url).toBe('https://code-elta6ur.net/');
+    const mainEcosystem = allItems.find(p => p.url === 'https://code-elta6ur.com');
+    expect(mainEcosystem).toBeDefined();
 
-    const codeqProject = ECOSYSTEM_PROJECTS.find(p => p.id === 'codeq');
-    expect(codeqProject.url).toContain('mokashreef.github.io/codeq');
+    const softwareCo = allItems.find(p => p.url === 'https://code-elta6ur.net');
+    expect(softwareCo).toBeDefined();
+
+    const codeqProject = allItems.find(p => p.url.includes('mokashreef.github.io/codeq'));
+    expect(codeqProject.current).toBe(true);
+    expect(codeqProject.badge).toBe('أنت هنا');
   });
 });

@@ -1074,6 +1074,37 @@ a:hover {
   gap: 0.3rem;
 }
 
+/* Ecosystem groups (CodeQ-native, extends .ecosystem-card) */
+.cq-eco-central {
+  display: flex; align-items: center; justify-content: space-between; gap: .75rem;
+  background: var(--primary-subtle); border: 1px solid var(--primary);
+  border-radius: var(--radius-sm); padding: .7rem .9rem;
+  color: var(--primary); font-weight: 600; font-size: .88rem;
+}
+.cq-eco-central:hover { text-decoration: none; background: var(--bg-card-hover); }
+.cq-eco-group { margin-top: 1.1rem; }
+.cq-eco-group:first-child { margin-top: .25rem; }
+.cq-eco-group-title {
+  display: flex; align-items: center; gap: .5rem;
+  font-size: .9rem; font-weight: 600; color: var(--text-primary); margin-bottom: .6rem;
+}
+.cq-eco-count {
+  font-family: var(--font-code); font-size: .7rem; color: var(--primary);
+  background: var(--primary-subtle); border-radius: var(--radius-sm); padding: .05rem .45rem;
+}
+a.cq-eco-card { text-decoration: none; }
+a.cq-eco-card:hover { text-decoration: none; background: var(--bg-card-hover); }
+a.cq-eco-card:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 2px; }
+.cq-eco-current { border-color: var(--primary); }
+.cq-eco-icon { color: var(--primary); margin-inline-end: .35rem; }
+.cq-eco-host {
+  font-family: var(--font-code); font-size: .72rem; color: var(--text-muted);
+  margin-top: auto; overflow-wrap: anywhere;
+}
+@media (max-width: 850px) {
+  .cq-eco-central { flex-direction: column; align-items: flex-start; gap: .25rem; }
+}
+
 /* Developer Profile Banner */
 .dev-profile-box {
   background: var(--bg-input);

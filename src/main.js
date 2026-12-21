@@ -11,7 +11,7 @@ import { AIProviderManager } from './ai/provider-manager.js';
 import { PROVIDER_TYPES, WEBGPU_MODELS, CLOUD_MODELS } from './ai/types.js';
 import { SessionStore } from './storage/session-store.js';
 import { CURATED_CATEGORIES, CURATED_QUESTIONS } from './data/curated-questions.js';
-import { ECOSYSTEM_PROJECTS, DEVELOPER_PROFILE } from './data/ecosystem.js';
+import { ECOSYSTEM_GROUPS, DEVELOPER_PROFILE } from './data/ecosystem.js';
 
 class CodeQApplication {
   constructor() {
@@ -217,26 +217,25 @@ class CodeQApplication {
       `;
     }
 
-    // Render Ecosystem Projects Grid
-    const gridContainer = document.getElementById('ecosystemGridContainer');
-    if (gridContainer) {
-      gridContainer.innerHTML = '';
-      ECOSYSTEM_PROJECTS.forEach(proj => {
-        const card = document.createElement('div');
-        card.className = 'ecosystem-card';
-        card.innerHTML = `
-          <div class="ecosystem-card-header">
-            <span class="ecosystem-card-title">${proj.name}</span>
-            <span class="ecosystem-badge">${proj.badge}</span>
+    const groupsContainer = document.getElementById('ecosystemGroupsContainer');
+    if (groupsContainer) {
+      groupsContainer.innerHTML = ECOSYSTEM_GROUPS.map(group => `
+        <section class="cq-eco-group" aria-label="${group.title}">
+          <h4 class="cq-eco-group-title">${group.title} <span class="cq-eco-count">${group.items.length}</span></h4>
+          <div class="ecosystem-grid">
+            ${group.items.map(item => `
+              <a class="ecosystem-card cq-eco-card${item.current ? ' cq-eco-current' : ''}" href="${item.url}"
+                 target="_blank" rel="noopener noreferrer"${item.current ? ' aria-current="page"' : ''}>
+                <span class="ecosystem-card-header">
+                  <span class="ecosystem-card-title"><i class="fas ${item.icon} cq-eco-icon"></i> ${item.name}</span>
+                  <span class="ecosystem-badge">${item.badge}</span>
+                </span>
+                <span class="ecosystem-card-desc">${item.description}</span>
+                <span class="cq-eco-host" dir="ltr">${item.url.replace('https://', '').replace(/\/$/, '')}
+                  <i class="fas fa-arrow-up-right-from-square"></i></span>
+              </a>`).join('')}
           </div>
-          <div class="ecosystem-card-desc">${proj.description}</div>
-          <a href="${proj.url}" target="_blank" rel="noopener noreferrer" class="ecosystem-card-link">
-            <span>زيارة المنصة</span>
-            <i class="fas fa-arrow-up-right-from-square" style="font-size: 0.7rem;"></i>
-          </a>
-        `;
-        gridContainer.appendChild(card);
-      });
+        </section>`).join('');
     }
   }
 
