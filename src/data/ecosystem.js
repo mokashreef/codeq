@@ -11,7 +11,7 @@ export const DEVELOPER_PROFILE = {
   portfolioUrl: 'https://mohammad.code-elta6ur.com/',
   githubUrl: 'https://github.com/mokashreef',
   repoUrl: 'https://github.com/mokashreef/codeq',
-  ecosystemUrl: 'https://code-elta6ur.com/',
+  ecosystemUrl: 'https://code-elta6ur.net/ecosystem',
   softwareUrl: 'https://code-elta6ur.net/',
 };
 
@@ -43,7 +43,7 @@ export const ECOSYSTEM_PROJECTS = [
   },
   {
     id: 'craftfolio',
-    name: 'CraftFolio',
+    name: 'AI Portfolio Builder',
     url: 'https://portfolio.code-elta6ur.net/',
     badge: 'معارض الأعمال',
     description: 'منصة متخصصة لبناء واستعراض معارض الأعمال والمشاريع البرمجية للمطورين باحترافية.',
@@ -89,4 +89,4 @@ export const ECOSYSTEM_PROJECTS = [
     description: 'معرض الأعمال الرسمي، السيرة التقنية، والمشاريع المفتوحة للمهندس محمد أبو خشريف.',
     category: 'المطور',
   },
-];
+{ id: 'ecosystem', name: 'منظومة كود التطور — أسسها محمد ابو خشريف', url: 'https://code-elta6ur.net/ecosystem', badge: 'الصفحة المركزية', description: 'الصفحة المركزية لمنظومة كود التطور — أسسها محمد ابو خشريف.', category: 'النواة' }, { id: 'aijob', name: 'aijob', url: 'https://aijob.code-elta6ur.net/', badge: 'منتج', description: 'جزء من منظومة كود التطور — أسسها محمد ابو خشريف.', category: 'المنتجات' }, { id: 'community-code-ora', name: 'community.code-ora.com', url: 'https://community.code-ora.com/', badge: 'مجتمع', description: 'جزء من منظومة كود التطور — أسسها محمد ابو خشريف.', category: 'المنتجات' }, { id: 'kora-code', name: 'كورة كود', url: 'https://kora.code-elta6ur.com/', badge: 'منتج', description: 'جزء من منظومة كود التطور — أسسها محمد ابو خشريف.', category: 'المنتجات' }, { id: 'code-snippet-manager', name: 'Code Snippet Manager', url: 'https://mokashreef.github.io/Code-Snippet-Manager/', badge: 'أداة GitHub حية', description: 'جزء من منظومة كود التطور — أسسها محمد ابو خشريف.', category: 'أدوات GitHub الحية' }, { id: 'prompt-generator', name: 'Prompt Generator', url: 'https://mokashreef.github.io/Prompt-Generator/', badge: 'أداة GitHub حية', description: 'جزء من منظومة كود التطور — أسسها محمد ابو خشريف.', category: 'أدوات GitHub الحية' }, { id: 'aloslim', name: 'المسلم', url: 'https://mokashreef.github.io/aloslim/', badge: 'أداة GitHub حية', description: 'جزء من منظومة كود التطور — أسسها محمد ابو خشريف.', category: 'أدوات GitHub الحية' }, { id: 'doctorline', name: 'DoctorLine', url: 'https://mokashreef.github.io/DoctorLine/', badge: 'أداة GitHub حية', description: 'جزء من منظومة كود التطور — أسسها محمد ابو خشريف.', category: 'أدوات GitHub الحية' }, { id: 'code-timer-tracker', name: 'Code Timer Tracker', url: 'https://mokashreef.github.io/Code-Timer-Tracker/', badge: 'أداة GitHub حية', description: 'جزء من منظومة كود التطور — أسسها محمد ابو خشريف.', category: 'أدوات GitHub الحية' }, { id: 'budget-management', name: 'Budget Management', url: 'https://mokashreef.github.io/comprehensive-budget-management/', badge: 'أداة GitHub حية', description: 'جزء من منظومة كود التطور — أسسها محمد ابو خشريف.', category: 'أدوات GitHub الحية' }, { id: 'programmers-assistant', name: 'Programmers Assistant', url: 'https://github.com/mokashreef/Programmers-assistant', badge: 'أداة GitHub', description: 'جزء من منظومة كود التطور — أسسها محمد ابو خشريف.', category: 'أدوات GitHub الحية' }, { id: 'aegis-ai', name: 'Aegis-AI', url: 'https://mokashreef.github.io/Aegis-AI/', badge: 'أداة GitHub حية', description: 'جزء من منظومة كود التطور — أسسها محمد ابو خشريف.', category: 'أدوات GitHub الحية' }, { id: 'evidence-mcp', name: 'Evidence-MCP', url: 'https://mokashreef.github.io/Evidence-MCP/', badge: 'أداة GitHub حية', description: 'جزء من منظومة كود التطور — أسسها محمد ابو خشريف.', category: 'أدوات GitHub الحية' }, ];
