@@ -130,13 +130,6 @@ export const ECOSYSTEM_GROUPS = [
         "description": "تطبيق المسلم ضمن أدوات المنظومة."
       },
       {
-        "name": "DoctorLine",
-        "url": "https://mokashreef.github.io/DoctorLine/",
-        "icon": "fa-stethoscope",
-        "badge": "أداة GitHub",
-        "description": "أداة DoctorLine ضمن أدوات المنظومة."
-      },
-      {
         "name": "CodeQ",
         "url": "https://mokashreef.github.io/codeq/",
         "icon": "fa-circle-question",
