@@ -8,6 +8,61 @@ const DB_VERSION = 1;
 const STORE_SESSIONS = 'sessions';
 const STORE_BOOKMARKS = 'bookmarks';
 
+/**
+ * Normalises one stored session, or returns null when it cannot be used.
+ * Stored data can be corrupt (older app versions, manual edits, partial
+ * writes, imported backups): a non-array backup, null entries, a missing
+ * id, a non-string title or a non-array `turns` used to crash the session
+ * store on startup (e.g. `sessions.unshift is not a function`,
+ * `session.title.toLowerCase is not a function`) or silently lose saves.
+ * Every session handed to the app therefore has a string id/title, an
+ * array of well-formed turns and parseable timestamps.
+ */
+function normalizeTurn(turn) {
+  if (!turn || typeof turn !== 'object') return null;
+  return {
+    ...turn,
+    id: typeof turn.id === 'string' && turn.id ? turn.id : 'turn_' + Math.random().toString(36).substring(2, 9),
+    question: typeof turn.question === 'string' ? turn.question : '',
+    answer: typeof turn.answer === 'string' ? turn.answer : '',
+    isFavorite: Boolean(turn.isFavorite),
+  };
+}
+
+function normalizeSession(session) {
+  if (!session || typeof session !== 'object' || typeof session.id !== 'string' || !session.id) {
+    return null;
+  }
+  const validDate = (value) =>
+    typeof value === 'string' && !Number.isNaN(Date.parse(value))
+      ? value
+      : new Date(0).toISOString();
+  return {
+    ...session,
+    title: typeof session.title === 'string' && session.title ? session.title : 'محادثة برمجية جديدة',
+    createdAt: validDate(session.createdAt),
+    updatedAt: validDate(session.updatedAt),
+    turns: Array.isArray(session.turns)
+      ? session.turns.map(normalizeTurn).filter(Boolean)
+      : [],
+  };
+}
+
+/** Normalises a stored session list: non-arrays become [], corrupt and
+ *  duplicate-id entries are dropped, the rest are made well-formed. */
+export function normalizeSessions(value) {
+  if (!Array.isArray(value)) return [];
+  const seen = new Set();
+  const sessions = [];
+  for (const raw of value) {
+    const session = normalizeSession(raw);
+    if (!session || seen.has(session.id)) continue;
+    seen.add(session.id);
+    sessions.push(session);
+  }
+  return sessions;
+}
+
 export class CodeQStorage {
   constructor() {
     this.db = null;
@@ -56,7 +111,7 @@ export class CodeQStorage {
         const request = store.getAll();
 
         request.onsuccess = () => {
-          const list = request.result || [];
+          const list = normalizeSessions(request.result);
           list.sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt));
           resolve(list);
         };
@@ -121,7 +176,7 @@ export class CodeQStorage {
   getFallbackSessions() {
     try {
       const data = localStorage.getItem('codeq_sessions_backup');
-      return data ? JSON.parse(data) : [];
+      return data ? normalizeSessions(JSON.parse(data)) : [];
     } catch {
       return [];
     }
